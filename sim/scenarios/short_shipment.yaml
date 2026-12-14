@@ -1,0 +1,11 @@
+name: short_shipment
+description: Brand DC runs short of cola (production shortfall), so shipments to the platform come in short.
+seed: 11
+days: 10
+injections:
+  - cause: short_shipment
+    skus: [TF-COLA]
+    day: 2
+    hour: 0
+    duration_hours: 168
+    params: {brand_stock_days: 0.3}

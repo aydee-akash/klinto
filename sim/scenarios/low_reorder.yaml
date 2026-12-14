@@ -1,0 +1,13 @@
+name: low_reorder
+description: The platform sets reorder levels far too low for masala chips in six busy stores.
+seed: 14
+days: 8
+injections:
+  - cause: platform_not_moving
+    variant: low_reorder
+    skus: [TF-CHIPS-MASALA]
+    stores: [BLR-KOR, BLR-IND, BLR-HL, BLR-BEL, BLR-WHI, BLR-BL]
+    day: 3
+    hour: 0
+    duration_hours: 96
+    params: {factor: 0.25}

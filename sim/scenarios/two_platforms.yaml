@@ -1,0 +1,25 @@
+name: two_platforms
+description: >
+  SwiftCart and Minuto side by side. Masala chips run out on both apps for different reasons:
+  SwiftCart cut the reorder levels in six stores, while the brand's trucks keep missing their
+  delivery slot at Minuto's hub. Two cases, two fixes, two different people to write to.
+seed: 2027
+days: 8
+platforms: [swiftcart, minuto]
+injections:
+  - cause: platform_not_moving
+    variant: low_reorder
+    platform: swiftcart
+    skus: [TF-CHIPS-MASALA]
+    stores: [BLR-KOR, BLR-IND, BLR-HL, BLR-WHI, BLR-BEL, BLR-BL]
+    day: 3
+    hour: 0
+    duration_hours: 96
+    params: {factor: 0.3}
+  - cause: po_problem
+    variant: missed_slot
+    platform: minuto
+    skus: [TF-CHIPS-MASALA]
+    day: 2
+    hour: 0
+    duration_hours: 144

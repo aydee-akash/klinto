@@ -1,0 +1,11 @@
+name: po_unfilled
+description: The brand never confirms the platform's purchase orders for bhujia; they expire.
+seed: 12
+days: 10
+injections:
+  - cause: po_problem
+    variant: unfilled
+    skus: [TF-BHUJIA]
+    day: 2
+    hour: 0
+    duration_hours: 144

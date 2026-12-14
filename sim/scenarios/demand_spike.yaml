@@ -1,0 +1,11 @@
+name: demand_spike
+description: A T20 match evening sends salted chips and cola demand to five times normal across the city.
+seed: 16
+days: 7
+injections:
+  - cause: demand_spike
+    skus: [TF-CHIPS-SALT, TF-COLA]
+    day: 4
+    hour: 18
+    duration_hours: 6
+    params: {multiplier: 5, event_name: "T20 match: India vs Australia", event_kind: cricket}

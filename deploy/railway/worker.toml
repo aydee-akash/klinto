@@ -1,0 +1,8 @@
+# Railway service: the Temporal worker for long-running cases (only when TEMPORAL_ADDRESS is set).
+[build]
+builder = "RAILPACK"
+
+[deploy]
+startCommand = "uv run python -m agent worker"
+numReplicas = 1
+restartPolicyType = "ALWAYS"

@@ -1,0 +1,53 @@
+[project]
+name = "klinto"
+version = "0.1.0"
+description = "Quick commerce stockout investigator: finds why a product ran out, who is responsible, and fixes it."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.18.0",
+    "fastapi>=0.165.2",
+    "google-genai>=3.9.0",
+    "langfuse>=5.3.0",
+    "numpy>=2.1",
+    "ortools>=9.15.6755",
+    "pandas>=3.1.2",
+    "psycopg-pool>=3.3.3",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.9",
+    "pyjwt[crypto]>=2.15.1",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "resend>=2.57.1",
+    "simpy>=4.1",
+    "statsforecast>=2.0.1",
+    "temporalio>=1.38.0",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sim", "agent", "api", "evals", "db"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".claude", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:builtin type Swig:DeprecationWarning", "ignore:builtin type swigvarlink:DeprecationWarning"]

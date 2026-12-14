@@ -1,0 +1,101 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Eval set to run (ci or full)"
+        default: full
+      llm:
+        description: "Also score the Claude Investigator on the ci set (uses the ANTHROPIC_API_KEY secret, costs money)"
+        type: boolean
+        default: false
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: klinto
+          POSTGRES_PASSWORD: klinto
+          POSTGRES_DB: klinto_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U klinto"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://klinto:klinto@localhost:5432/postgres
+      TEST_DATABASE_URL: postgresql://klinto:klinto@localhost:5432/klinto_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
+  # The eval gate: run the CI scenario set (rules Investigator, no API key, no cost) under all
+  # three policies and fail if any score falls below evals/baseline.json.
+  evals:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: klinto
+          POSTGRES_PASSWORD: klinto
+          POSTGRES_DB: klinto_eval
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U klinto"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://klinto:klinto@localhost:5432/postgres
+      EVAL_DATABASE_URL: postgresql://klinto:klinto@localhost:5432/klinto_eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run python -m evals run --set ${{ inputs.set || 'ci' }} --investigator rules
+      - run: uv run python -m evals check evals/results/latest-${{ inputs.set || 'ci' }}-rules.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/
+
+  # Manual only: the Claude Investigator on the capped ci set. Never runs on push, so it never
+  # spends money by accident. Needs the ANTHROPIC_API_KEY repository secret.
+  evals-llm:
+    if: github.event_name == 'workflow_dispatch' && inputs.llm
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: klinto
+          POSTGRES_PASSWORD: klinto
+          POSTGRES_DB: klinto_eval
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U klinto"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://klinto:klinto@localhost:5432/postgres
+      EVAL_DATABASE_URL: postgresql://klinto:klinto@localhost:5432/klinto_eval
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run python -m evals run --set ci --investigator llm
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results-llm
+          path: evals/results/

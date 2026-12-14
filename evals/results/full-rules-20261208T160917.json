@@ -1,0 +1,7653 @@
+{
+ "set": "full",
+ "only": null,
+ "investigator": "rules",
+ "methods_used": [
+  "rules"
+ ],
+ "model": null,
+ "policies": [
+  "klinto",
+  "alert_only",
+  "do_nothing"
+ ],
+ "approval_delay_hours": 1.0,
+ "alert_only_delay_hours": 24,
+ "finished_at": "2026-12-08T16:09:17+00:00",
+ "summary": {
+  "scenarios": 41,
+  "injections": 44,
+  "detected_injections": 44,
+  "cases": 66,
+  "scored_cases": 54,
+  "noise_cases": 12,
+  "cause_accuracy": 1.0,
+  "first_finding_accuracy": 1.0,
+  "all_causes_accuracy": 0.944,
+  "variant_accuracy": 1.0,
+  "responsible_accuracy": 1.0,
+  "wrong_blame": 0,
+  "median_hours_to_cause": 0.0,
+  "llm_tokens": 0,
+  "by_cause": {
+   "demand_spike": {
+    "cases": 10,
+    "primary_accuracy": 1.0,
+    "found": 0.8,
+    "variant_accuracy": 1.0
+   },
+   "listing_problem": {
+    "cases": 9,
+    "primary_accuracy": 1.0,
+    "found": 1.0,
+    "variant_accuracy": 1.0
+   },
+   "platform_not_moving": {
+    "cases": 11,
+    "primary_accuracy": 1.0,
+    "found": 1.0,
+    "variant_accuracy": 1.0
+   },
+   "po_problem": {
+    "cases": 9,
+    "primary_accuracy": 1.0,
+    "found": 1.0,
+    "variant_accuracy": 1.0
+   },
+   "short_shipment": {
+    "cases": 8,
+    "primary_accuracy": 1.0,
+    "found": 1.0,
+    "variant_accuracy": 1.0
+   },
+   "warehouse_rejection": {
+    "cases": 13,
+    "primary_accuracy": 1.0,
+    "found": 0.923,
+    "variant_accuracy": 1.0
+   }
+  }
+ },
+ "outcomes": {
+  "klinto": {
+   "lost_units": 2787,
+   "lost_revenue": 91945,
+   "ad_spend_while_out": 1197,
+   "median_hours_to_recover": 15.0,
+   "wrong_actions": 0,
+   "actions_on_noise_cases": 10
+  },
+  "alert_only": {
+   "lost_units": 24824,
+   "lost_revenue": 946813,
+   "ad_spend_while_out": 69653,
+   "median_hours_to_recover": 60.0,
+   "wrong_actions": 45,
+   "actions_on_noise_cases": 24
+  },
+  "do_nothing": {
+   "lost_units": 27714,
+   "lost_revenue": 1080687,
+   "ad_spend_while_out": 79200,
+   "median_hours_to_recover": 63.0,
+   "wrong_actions": 0,
+   "actions_on_noise_cases": 0
+  }
+ },
+ "comparison": {
+  "klinto_recovered_vs_do_nothing": {
+   "revenue": 988742,
+   "units": 24927
+  },
+  "alert_only_recovered_vs_do_nothing": {
+   "revenue": 133874,
+   "units": 2890
+  },
+  "klinto_recovered_vs_alert_only": {
+   "revenue": 854868,
+   "units": 22037
+  },
+  "klinto_ad_saved_vs_alert_only": 68456
+ },
+ "lost_revenue_by_cause": {
+  "none": {
+   "klinto": 0,
+   "alert_only": 0,
+   "do_nothing": 0
+  },
+  "demand_spike+platform_not_moving": {
+   "klinto": 20378,
+   "alert_only": 26591,
+   "do_nothing": 26591
+  },
+  "listing_problem": {
+   "klinto": 18492,
+   "alert_only": 64980,
+   "do_nothing": 64980
+  },
+  "demand_spike": {
+   "klinto": 18753,
+   "alert_only": 18753,
+   "do_nothing": 18753
+  },
+  "platform_not_moving": {
+   "klinto": 4436,
+   "alert_only": 10440,
+   "do_nothing": 10440
+  },
+  "po_problem": {
+   "klinto": 4564,
+   "alert_only": 360648,
+   "do_nothing": 471323
+  },
+  "warehouse_rejection": {
+   "klinto": 4897,
+   "alert_only": 269287,
+   "do_nothing": 292486
+  },
+  "short_shipment": {
+   "klinto": 15338,
+   "alert_only": 149863,
+   "do_nothing": 149863
+  },
+  "short_shipment+warehouse_rejection": {
+   "klinto": 5087,
+   "alert_only": 46251,
+   "do_nothing": 46251
+  }
+ },
+ "runs": [
+  {
+   "scenario": "baseline",
+   "policy": "klinto",
+   "seconds": 6.6,
+   "run_id": 98,
+   "injections": [],
+   "cases": [],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 0,
+    "lost_revenue": 0,
+    "ad_spend_while_out": 0,
+    "median_hours_to_recover": null,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "cricket_final",
+   "policy": "klinto",
+   "seconds": 4.5,
+   "run_id": 101,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 158,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-04T19:00:00+05:30",
+     "stores": 1,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 159,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T09:00:00+05:30",
+     "stores": 16,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 4,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": false,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 160,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-06T17:00:00+05:30",
+     "stores": 11,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 161,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T20:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.9,
+     "first_primary": "demand_spike",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 162,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-06T21:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.9,
+     "first_primary": "demand_spike",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 371,
+    "lost_revenue": 8218,
+    "ad_spend_while_out": 104,
+    "median_hours_to_recover": 7.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 8,
+     "update_forecast": 3,
+     "pause_ads": 14,
+     "urgent_shipment": 2,
+     "resume_ads": 4
+    }
+   }
+  },
+  {
+   "scenario": "delisted",
+   "policy": "klinto",
+   "seconds": 4.2,
+   "run_id": 104,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 173,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 24,
+    "lost_revenue": 2052,
+    "ad_spend_while_out": 22,
+    "median_hours_to_recover": 9.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "resume_ads": 1,
+     "raise_ticket": 1,
+     "pause_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "demand_spike",
+   "policy": "klinto",
+   "seconds": 4.6,
+   "run_id": 107,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 176,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.9,
+     "first_primary": "demand_spike",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 177,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.9,
+     "first_primary": "demand_spike",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 559,
+    "lost_revenue": 16055,
+    "ad_spend_while_out": 153,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "update_forecast": 2,
+     "email_platform": 2,
+     "pause_ads": 7,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "dispatch_stalled",
+   "policy": "klinto",
+   "seconds": 5.1,
+   "run_id": 110,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 182,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-05T08:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 16,
+    "lost_revenue": 532,
+    "ad_spend_while_out": 11,
+    "median_hours_to_recover": 32.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 2,
+     "pause_ads": 5,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "low_reorder",
+   "policy": "klinto",
+   "seconds": 6.1,
+   "run_id": 113,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 185,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-04T17:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 56,
+    "lost_revenue": 1064,
+    "ad_spend_while_out": 37,
+    "median_hours_to_recover": 34.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 2,
+     "pause_ads": 6,
+     "resume_ads": 3
+    }
+   }
+  },
+  {
+   "scenario": "not_serviceable",
+   "policy": "klinto",
+   "seconds": 4.9,
+   "run_id": 116,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 188,
+     "sku": "TF-ENERGY",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 7,
+    "lost_revenue": 732,
+    "ad_spend_while_out": 8,
+    "median_hours_to_recover": 9.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 1,
+     "pause_ads": 1,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "phantom",
+   "policy": "klinto",
+   "seconds": 5.3,
+   "run_id": 119,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 191,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-04T09:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 4,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 28,
+    "lost_revenue": 1064,
+    "ad_spend_while_out": 7,
+    "median_hours_to_recover": 34.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 2,
+     "pause_ads": 2,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "po_missed_slot",
+   "policy": "klinto",
+   "seconds": 8.7,
+   "run_id": 122,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 194,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.8,
+     "first_primary": "demand_spike",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 195,
+     "sku": "TF-ATTA",
+     "opened_at": "2026-11-06T23:00:00+05:30",
+     "stores": 1,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 196,
+     "sku": "TF-ATTA",
+     "opened_at": "2026-11-08T13:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 7,
+    "lost_revenue": 1729,
+    "ad_spend_while_out": 35,
+    "median_hours_to_recover": 14.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "update_forecast": 1,
+     "email_platform": 1,
+     "pause_ads": 3,
+     "urgent_shipment": 2,
+     "email_logistics": 2,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "po_unfilled",
+   "policy": "klinto",
+   "seconds": 6.3,
+   "run_id": 125,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 201,
+     "sku": "TF-BHUJIA",
+     "opened_at": "2026-11-06T21:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 2,
+    "lost_revenue": 104,
+    "ad_spend_while_out": 1,
+    "median_hours_to_recover": 14.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "pause_ads": 1,
+     "resume_ads": 1,
+     "chase_po": 1,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "rejection",
+   "policy": "klinto",
+   "seconds": 6.9,
+   "run_id": 128,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 204,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-06T20:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 7,
+    "lost_revenue": 332,
+    "ad_spend_while_out": 8,
+    "median_hours_to_recover": 15.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "flag_batch": 1,
+     "urgent_shipment": 1,
+     "pause_ads": 3,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "short_shipment",
+   "policy": "klinto",
+   "seconds": 6.8,
+   "run_id": 131,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 207,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-03T17:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 208,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-07T02:00:00+05:30",
+     "stores": 19,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 209,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-11T04:00:00+05:30",
+     "stores": 11,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 238,
+    "lost_revenue": 9044,
+    "ad_spend_while_out": 111,
+    "median_hours_to_recover": 25.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 3,
+     "pause_ads": 14,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_damaged_0",
+   "policy": "klinto",
+   "seconds": 7.2,
+   "run_id": 134,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 214,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-08T02:00:00+05:30",
+     "stores": 10,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 215,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-08T22:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 47,
+    "lost_revenue": 1786,
+    "ad_spend_while_out": 32,
+    "median_hours_to_recover": 17.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "flag_batch": 1,
+     "urgent_shipment": 1,
+     "pause_ads": 8,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_0",
+   "policy": "klinto",
+   "seconds": 6.9,
+   "run_id": 137,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 220,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 0,
+    "lost_revenue": 0,
+    "ad_spend_while_out": 0,
+    "median_hours_to_recover": 6.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "flag_batch": 1,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shipment_1",
+   "policy": "klinto",
+   "seconds": 7.5,
+   "run_id": 140,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 223,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-04T16:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.8,
+     "first_primary": "demand_spike",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 224,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-06T19:00:00+05:30",
+     "stores": 7,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 225,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-09T02:00:00+05:30",
+     "stores": 16,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 103,
+    "lost_revenue": 2936,
+    "ad_spend_while_out": 38,
+    "median_hours_to_recover": 25.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "resume_ads": 2,
+     "urgent_shipment": 3,
+     "pause_ads": 12,
+     "update_forecast": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shipment_2",
+   "policy": "klinto",
+   "seconds": 7.0,
+   "run_id": 143,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 230,
+     "sku": "TF-POHA",
+     "opened_at": "2026-11-03T15:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 231,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T02:00:00+05:30",
+     "stores": 19,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 232,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-11T08:00:00+05:30",
+     "stores": 2,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 101,
+    "lost_revenue": 3358,
+    "ad_spend_while_out": 60,
+    "median_hours_to_recover": 25.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 3,
+     "pause_ads": 8,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_unfilled_1",
+   "policy": "klinto",
+   "seconds": 6.6,
+   "run_id": 146,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 237,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 3,
+    "lost_revenue": 100,
+    "ad_spend_while_out": 8,
+    "median_hours_to_recover": 19.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "chase_po": 1,
+     "urgent_shipment": 1,
+     "pause_ads": 3,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_unfilled_2",
+   "policy": "klinto",
+   "seconds": 7.0,
+   "run_id": 149,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 240,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 11,
+    "lost_revenue": 522,
+    "ad_spend_while_out": 16,
+    "median_hours_to_recover": 19.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "chase_po": 1,
+     "urgent_shipment": 1,
+     "pause_ads": 4,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_missed_slot_1",
+   "policy": "klinto",
+   "seconds": 7.5,
+   "run_id": 152,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 243,
+     "sku": "TF-ICEDTEA",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 244,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 1,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 245,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-08T18:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 12,
+    "lost_revenue": 1026,
+    "ad_spend_while_out": 30,
+    "median_hours_to_recover": 19.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_logistics": 2,
+     "pause_ads": 5,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_missed_slot_2",
+   "policy": "klinto",
+   "seconds": 7.8,
+   "run_id": 155,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 250,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 251,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-08T15:00:00+05:30",
+     "stores": 13,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "po_problem"
+     ],
+     "primary": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "po_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 57,
+    "lost_revenue": 1083,
+    "ad_spend_while_out": 41,
+    "median_hours_to_recover": 14.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_logistics": 2,
+     "urgent_shipment": 2,
+     "pause_ads": 7,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_low_reorder_1",
+   "policy": "klinto",
+   "seconds": 5.6,
+   "run_id": 158,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 254,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T12:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 4,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 42,
+    "lost_revenue": 798,
+    "ad_spend_while_out": 29,
+    "median_hours_to_recover": 39.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "pause_ads": 9,
+     "resume_ads": 4,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_low_reorder_2",
+   "policy": "klinto",
+   "seconds": 5.1,
+   "run_id": 161,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 257,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 258,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-05T15:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 8,
+    "lost_revenue": 684,
+    "ad_spend_while_out": 39,
+    "median_hours_to_recover": 36.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 2,
+     "pause_ads": 3,
+     "resume_ads": 3
+    }
+   }
+  },
+  {
+   "scenario": "gen_dispatch_stalled_1",
+   "policy": "klinto",
+   "seconds": 5.5,
+   "run_id": 164,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 263,
+     "sku": "TF-LASSI",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 264,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-05T08:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 16,
+    "lost_revenue": 456,
+    "ad_spend_while_out": 9,
+    "median_hours_to_recover": 35.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 2,
+     "pause_ads": 4,
+     "resume_ads": 3
+    }
+   }
+  },
+  {
+   "scenario": "gen_dispatch_stalled_2",
+   "policy": "klinto",
+   "seconds": 5.4,
+   "run_id": 167,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 269,
+     "sku": "TF-LASSI",
+     "opened_at": "2026-11-03T17:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.8,
+     "first_primary": "demand_spike",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 270,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-05T10:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 19,
+    "lost_revenue": 902,
+    "ad_spend_while_out": 7,
+    "median_hours_to_recover": 32.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "update_forecast": 1,
+     "email_platform": 3,
+     "pause_ads": 3,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_demand_spike_1",
+   "policy": "klinto",
+   "seconds": 4.4,
+   "run_id": 170,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 275,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-03T04:00:00+05:30",
+     "stores": 2,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "unknown"
+     ],
+     "primary": "unknown",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.2,
+     "first_primary": "unknown",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 276,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.9,
+     "first_primary": "demand_spike",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 27,
+    "lost_revenue": 770,
+    "ad_spend_while_out": 13,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "update_forecast": 1,
+     "email_platform": 1,
+     "pause_ads": 4,
+     "resume_ads": 1,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_demand_spike_2",
+   "policy": "klinto",
+   "seconds": 4.6,
+   "run_id": 173,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 281,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 12,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.9,
+     "first_primary": "demand_spike",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 58,
+    "lost_revenue": 1928,
+    "ad_spend_while_out": 27,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "update_forecast": 1,
+     "email_platform": 1,
+     "pause_ads": 4,
+     "resume_ads": 1,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_delisted_1",
+   "policy": "klinto",
+   "seconds": 4.7,
+   "run_id": 176,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 284,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.8,
+     "first_primary": "demand_spike",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 285,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 30,
+    "lost_revenue": 1140,
+    "ad_spend_while_out": 17,
+    "median_hours_to_recover": 9.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "email_platform": 1,
+     "update_forecast": 1,
+     "raise_ticket": 1,
+     "pause_ads": 1,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_delisted_2",
+   "policy": "klinto",
+   "seconds": 5.0,
+   "run_id": 179,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 290,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 23,
+    "lost_revenue": 765,
+    "ad_spend_while_out": 9,
+    "median_hours_to_recover": 9.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 1,
+     "pause_ads": 1,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_not_serviceable_1",
+   "policy": "klinto",
+   "seconds": 5.6,
+   "run_id": 182,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 293,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 35,
+    "lost_revenue": 2992,
+    "ad_spend_while_out": 33,
+    "median_hours_to_recover": 9.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 1,
+     "pause_ads": 1,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_not_serviceable_2",
+   "policy": "klinto",
+   "seconds": 5.4,
+   "run_id": 185,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 296,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 20,
+    "lost_revenue": 760,
+    "ad_spend_while_out": 8,
+    "median_hours_to_recover": 9.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 1,
+     "pause_ads": 1,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_phantom_1",
+   "policy": "klinto",
+   "seconds": 6.3,
+   "run_id": 188,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 299,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 74,
+    "lost_revenue": 6327,
+    "ad_spend_while_out": 20,
+    "median_hours_to_recover": 40.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 2,
+     "pause_ads": 2,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_phantom_2",
+   "policy": "klinto",
+   "seconds": 4.9,
+   "run_id": 191,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 302,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "listing_problem"
+     ],
+     "primary": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "listing_problem",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 56,
+    "lost_revenue": 2660,
+    "ad_spend_while_out": 18,
+    "median_hours_to_recover": 14.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "raise_ticket": 1,
+     "pause_ads": 1,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shelf_life_1",
+   "policy": "klinto",
+   "seconds": 8.1,
+   "run_id": 194,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 305,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 306,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-08T06:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 27,
+    "lost_revenue": 513,
+    "ad_spend_while_out": 21,
+    "median_hours_to_recover": 13.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "pause_ads": 6,
+     "resume_ads": 2,
+     "flag_batch": 2,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shelf_life_2",
+   "policy": "klinto",
+   "seconds": 8.0,
+   "run_id": 197,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 309,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 25,
+    "lost_revenue": 475,
+    "ad_spend_while_out": 20,
+    "median_hours_to_recover": 12.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "pause_ads": 4,
+     "resume_ads": 1,
+     "flag_batch": 1,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_damaged_1",
+   "policy": "klinto",
+   "seconds": 8.0,
+   "run_id": 200,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 312,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-08T07:00:00+05:30",
+     "stores": 8,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 23,
+    "lost_revenue": 437,
+    "ad_spend_while_out": 9,
+    "median_hours_to_recover": 12.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "flag_batch": 1,
+     "pause_ads": 4,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_damaged_2",
+   "policy": "klinto",
+   "seconds": 7.0,
+   "run_id": 203,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 315,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-07T19:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 7,
+    "lost_revenue": 133,
+    "ad_spend_while_out": 4,
+    "median_hours_to_recover": 16.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "flag_batch": 1,
+     "urgent_shipment": 1,
+     "pause_ads": 2,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_1",
+   "policy": "klinto",
+   "seconds": 8.8,
+   "run_id": 206,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 319,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 320,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-08T10:00:00+05:30",
+     "stores": 2,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 10,
+    "lost_revenue": 190,
+    "ad_spend_while_out": 8,
+    "median_hours_to_recover": 12.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "flag_batch": 2,
+     "urgent_shipment": 1,
+     "pause_ads": 4,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_2",
+   "policy": "klinto",
+   "seconds": 7.2,
+   "run_id": 209,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 323,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "demand_spike"
+     ],
+     "primary": "demand_spike",
+     "variant": null,
+     "responsible": "none",
+     "confidence": 0.8,
+     "first_primary": "demand_spike",
+     "primary_correct": null,
+     "first_correct": null,
+     "all_correct": null,
+     "variant_correct": null,
+     "responsible_correct": null,
+     "wrong_blame": false,
+     "hours_to_cause": null,
+     "tokens": 0
+    },
+    {
+     "case_id": 324,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T05:00:00+05:30",
+     "stores": 13,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 31,
+    "lost_revenue": 1031,
+    "ad_spend_while_out": 24,
+    "median_hours_to_recover": 14.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "update_forecast": 1,
+     "email_platform": 1,
+     "flag_batch": 1,
+     "urgent_shipment": 1,
+     "pause_ads": 6,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_stack_reorder_spike",
+   "policy": "klinto",
+   "seconds": 4.5,
+   "run_id": 212,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 329,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-05T17:00:00+05:30",
+     "stores": 19,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 4,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform",
+     "confidence": 0.85,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": false,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 186,
+    "lost_revenue": 7068,
+    "ad_spend_while_out": 79,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 3,
+     "pause_ads": 6,
+     "resume_ads": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_stack_short_rejected",
+   "policy": "klinto",
+   "seconds": 8.0,
+   "run_id": 215,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    },
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 332,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T08:00:00+05:30",
+     "stores": 18,
+     "truth": [
+      "short_shipment",
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "short_shipment": null,
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 3,
+     "method": "rules",
+     "predicted": [
+      "warehouse_rejection",
+      "short_shipment"
+     ],
+     "primary": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "warehouse_rejection",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    },
+    {
+     "case_id": 333,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-10T18:00:00+05:30",
+     "stores": 1,
+     "truth": [
+      "short_shipment",
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "short_shipment": null,
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 1,
+     "method": "rules",
+     "predicted": [
+      "short_shipment"
+     ],
+     "primary": "short_shipment",
+     "variant": null,
+     "responsible": "brand",
+     "confidence": 0.85,
+     "first_primary": "short_shipment",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": false,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 153,
+    "lost_revenue": 5087,
+    "ad_spend_while_out": 52,
+    "median_hours_to_recover": 27.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 3,
+     "flag_batch": 2,
+     "pause_ads": 11,
+     "resume_ads": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_stack_stalled_spike",
+   "policy": "klinto",
+   "seconds": 4.3,
+   "run_id": 218,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 336,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T17:00:00+05:30",
+     "stores": 15,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 2,
+     "method": "rules",
+     "predicted": [
+      "platform_not_moving",
+      "demand_spike"
+     ],
+     "primary": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform",
+     "confidence": 0.9,
+     "first_primary": "platform_not_moving",
+     "primary_correct": true,
+     "first_correct": true,
+     "all_correct": true,
+     "variant_correct": true,
+     "responsible_correct": true,
+     "wrong_blame": false,
+     "hours_to_cause": 0.0,
+     "tokens": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 268,
+    "lost_revenue": 5092,
+    "ad_spend_while_out": 29,
+    "median_hours_to_recover": 42.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "email_platform": 2,
+     "pause_ads": 3,
+     "update_forecast": 1,
+     "resume_ads": 2,
+     "urgent_shipment": 1
+    }
+   }
+  },
+  {
+   "scenario": "baseline",
+   "policy": "alert_only",
+   "seconds": 6.8,
+   "run_id": 99,
+   "injections": [],
+   "cases": [],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 0,
+    "lost_revenue": 0,
+    "ad_spend_while_out": 0,
+    "median_hours_to_recover": null,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "cricket_final",
+   "policy": "alert_only",
+   "seconds": 4.3,
+   "run_id": 102,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 163,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-04T19:00:00+05:30",
+     "stores": 1,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    },
+    {
+     "case_id": 164,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T09:00:00+05:30",
+     "stores": 16,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    },
+    {
+     "case_id": 165,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-06T17:00:00+05:30",
+     "stores": 11,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    },
+    {
+     "case_id": 166,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T20:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    },
+    {
+     "case_id": 167,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-06T21:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 400,
+    "lost_revenue": 8902,
+    "ad_spend_while_out": 259,
+    "median_hours_to_recover": 7.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 163,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 5,
+     "email_platform": 5
+    }
+   }
+  },
+  {
+   "scenario": "delisted",
+   "policy": "alert_only",
+   "seconds": 4.3,
+   "run_id": 105,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 174,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 123,
+    "lost_revenue": 10516,
+    "ad_spend_while_out": 963,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 174,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 174,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "demand_spike",
+   "policy": "alert_only",
+   "seconds": 4.1,
+   "run_id": 108,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 178,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    },
+    {
+     "case_id": 179,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 559,
+    "lost_revenue": 16055,
+    "ad_spend_while_out": 349,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "dispatch_stalled",
+   "policy": "alert_only",
+   "seconds": 5.3,
+   "run_id": 111,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 183,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-05T08:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 44,
+    "lost_revenue": 1463,
+    "ad_spend_while_out": 148,
+    "median_hours_to_recover": 35.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 183,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "low_reorder",
+   "policy": "alert_only",
+   "seconds": 5.7,
+   "run_id": 114,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 186,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-04T17:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 170,
+    "lost_revenue": 3230,
+    "ad_spend_while_out": 289,
+    "median_hours_to_recover": 82.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 186,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "not_serviceable",
+   "policy": "alert_only",
+   "seconds": 5.0,
+   "run_id": 117,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 189,
+     "sku": "TF-ENERGY",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 27,
+    "lost_revenue": 2822,
+    "ad_spend_while_out": 259,
+    "median_hours_to_recover": 38.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 189,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 189,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "phantom",
+   "policy": "alert_only",
+   "seconds": 4.0,
+   "run_id": 120,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 192,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-04T09:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 88,
+    "lost_revenue": 3344,
+    "ad_spend_while_out": 37,
+    "median_hours_to_recover": 42.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 192,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 192,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "po_missed_slot",
+   "policy": "alert_only",
+   "seconds": 8.6,
+   "run_id": 123,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 197,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 198,
+     "sku": "TF-ATTA",
+     "opened_at": "2026-11-06T23:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 525,
+    "lost_revenue": 129675,
+    "ad_spend_while_out": 9112,
+    "median_hours_to_recover": 121.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 198,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "po_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "po_unfilled",
+   "policy": "alert_only",
+   "seconds": 6.3,
+   "run_id": 126,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 202,
+     "sku": "TF-BHUJIA",
+     "opened_at": "2026-11-06T21:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 496,
+    "lost_revenue": 25916,
+    "ad_spend_while_out": 2162,
+    "median_hours_to_recover": 94.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 202,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "po_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "rejection",
+   "policy": "alert_only",
+   "seconds": 6.5,
+   "run_id": 129,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 205,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-06T20:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1291,
+    "lost_revenue": 61322,
+    "ad_spend_while_out": 4815,
+    "median_hours_to_recover": 95.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 205,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "short_shipment",
+   "policy": "alert_only",
+   "seconds": 6.5,
+   "run_id": 132,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 210,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-03T17:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 211,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-07T02:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1989,
+    "lost_revenue": 75582,
+    "ad_spend_while_out": 5820,
+    "median_hours_to_recover": 113.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 211,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "short_shipment"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_damaged_0",
+   "policy": "alert_only",
+   "seconds": 6.6,
+   "run_id": 135,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 216,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-08T02:00:00+05:30",
+     "stores": 13,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    },
+    {
+     "case_id": 217,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-08T22:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 53,
+    "lost_revenue": 2014,
+    "ad_spend_while_out": 140,
+    "median_hours_to_recover": 65.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 216,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_0",
+   "policy": "alert_only",
+   "seconds": 6.5,
+   "run_id": 138,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 221,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1630,
+    "lost_revenue": 61940,
+    "ad_spend_while_out": 4684,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 221,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shipment_1",
+   "policy": "alert_only",
+   "seconds": 6.9,
+   "run_id": 141,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 226,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-04T16:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 227,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-06T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1106,
+    "lost_revenue": 31521,
+    "ad_spend_while_out": 2508,
+    "median_hours_to_recover": 120.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 227,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "short_shipment"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shipment_2",
+   "policy": "alert_only",
+   "seconds": 6.5,
+   "run_id": 144,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 233,
+     "sku": "TF-POHA",
+     "opened_at": "2026-11-03T15:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 234,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T02:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1286,
+    "lost_revenue": 42760,
+    "ad_spend_while_out": 3454,
+    "median_hours_to_recover": 113.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 234,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "short_shipment"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_unfilled_1",
+   "policy": "alert_only",
+   "seconds": 6.4,
+   "run_id": 147,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 238,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 826,
+    "lost_revenue": 27464,
+    "ad_spend_while_out": 2196,
+    "median_hours_to_recover": 99.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 238,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "po_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_unfilled_2",
+   "policy": "alert_only",
+   "seconds": 6.6,
+   "run_id": 150,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 241,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 926,
+    "lost_revenue": 43985,
+    "ad_spend_while_out": 3508,
+    "median_hours_to_recover": 99.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 241,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "po_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_missed_slot_1",
+   "policy": "alert_only",
+   "seconds": 7.9,
+   "run_id": 153,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 246,
+     "sku": "TF-ICEDTEA",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 247,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1062,
+    "lost_revenue": 90801,
+    "ad_spend_while_out": 7305,
+    "median_hours_to_recover": 128.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 247,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "po_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_missed_slot_2",
+   "policy": "alert_only",
+   "seconds": 7.3,
+   "run_id": 156,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 252,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T13:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 2253,
+    "lost_revenue": 42807,
+    "ad_spend_while_out": 3483,
+    "median_hours_to_recover": 131.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 252,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "po_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_low_reorder_1",
+   "policy": "alert_only",
+   "seconds": 5.4,
+   "run_id": 159,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 255,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T12:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 75,
+    "lost_revenue": 1425,
+    "ad_spend_while_out": 133,
+    "median_hours_to_recover": 63.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 255,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_low_reorder_2",
+   "policy": "alert_only",
+   "seconds": 5.1,
+   "run_id": 162,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 259,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 260,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-05T15:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 15,
+    "lost_revenue": 1282,
+    "ad_spend_while_out": 111,
+    "median_hours_to_recover": 60.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 260,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_dispatch_stalled_1",
+   "policy": "alert_only",
+   "seconds": 5.2,
+   "run_id": 165,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 265,
+     "sku": "TF-LASSI",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 266,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-05T08:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 45,
+    "lost_revenue": 1282,
+    "ad_spend_while_out": 90,
+    "median_hours_to_recover": 35.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 266,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "email_platform": 2,
+     "urgent_shipment": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_dispatch_stalled_2",
+   "policy": "alert_only",
+   "seconds": 4.8,
+   "run_id": 168,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 271,
+     "sku": "TF-LASSI",
+     "opened_at": "2026-11-03T17:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 272,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-05T10:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 37,
+    "lost_revenue": 1758,
+    "ad_spend_while_out": 137,
+    "median_hours_to_recover": 33.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 272,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "platform_not_moving"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_demand_spike_1",
+   "policy": "alert_only",
+   "seconds": 4.4,
+   "run_id": 171,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 277,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-03T04:00:00+05:30",
+     "stores": 2,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 278,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 27,
+    "lost_revenue": 770,
+    "ad_spend_while_out": 28,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_demand_spike_2",
+   "policy": "alert_only",
+   "seconds": 4.6,
+   "run_id": 174,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 282,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 12,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 58,
+    "lost_revenue": 1928,
+    "ad_spend_while_out": 50,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_delisted_1",
+   "policy": "alert_only",
+   "seconds": 5.0,
+   "run_id": 177,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 286,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 287,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 211,
+    "lost_revenue": 8018,
+    "ad_spend_while_out": 693,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 287,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 287,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_delisted_2",
+   "policy": "alert_only",
+   "seconds": 5.0,
+   "run_id": 180,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 291,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 104,
+    "lost_revenue": 3458,
+    "ad_spend_while_out": 274,
+    "median_hours_to_recover": 38.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 291,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 291,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_not_serviceable_1",
+   "policy": "alert_only",
+   "seconds": 6.0,
+   "run_id": 183,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 294,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 174,
+    "lost_revenue": 14877,
+    "ad_spend_while_out": 1203,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 294,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 294,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_not_serviceable_2",
+   "policy": "alert_only",
+   "seconds": 6.0,
+   "run_id": 186,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 297,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 90,
+    "lost_revenue": 3420,
+    "ad_spend_while_out": 263,
+    "median_hours_to_recover": 38.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 297,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 297,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_phantom_1",
+   "policy": "alert_only",
+   "seconds": 5.9,
+   "run_id": 189,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 300,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 110,
+    "lost_revenue": 9405,
+    "ad_spend_while_out": 35,
+    "median_hours_to_recover": 40.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 300,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 300,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_phantom_2",
+   "policy": "alert_only",
+   "seconds": 5.9,
+   "run_id": 192,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 303,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 192,
+    "lost_revenue": 9120,
+    "ad_spend_while_out": 62,
+    "median_hours_to_recover": 54.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 303,
+      "kind": "urgent_shipment",
+      "title": "Generic urgent shipment",
+      "truth": [
+       "listing_problem"
+      ]
+     },
+     {
+      "case_id": 303,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "listing_problem"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shelf_life_1",
+   "policy": "alert_only",
+   "seconds": 8.2,
+   "run_id": 195,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 307,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1803,
+    "lost_revenue": 34257,
+    "ad_spend_while_out": 2548,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 307,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_short_shelf_life_2",
+   "policy": "alert_only",
+   "seconds": 8.7,
+   "run_id": 198,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 310,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 2090,
+    "lost_revenue": 39710,
+    "ad_spend_while_out": 3033,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 310,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_damaged_1",
+   "policy": "alert_only",
+   "seconds": 7.4,
+   "run_id": 201,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 313,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-08T07:00:00+05:30",
+     "stores": 8,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 23,
+    "lost_revenue": 437,
+    "ad_spend_while_out": 37,
+    "median_hours_to_recover": 12.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 313,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_damaged_2",
+   "policy": "alert_only",
+   "seconds": 7.0,
+   "run_id": 204,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 316,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-07T19:00:00+05:30",
+     "stores": 16,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    },
+    {
+     "case_id": 317,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-10T09:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 109,
+    "lost_revenue": 2071,
+    "ad_spend_while_out": 140,
+    "median_hours_to_recover": 24.0,
+    "wrong_actions": 2,
+    "wrong_action_list": [
+     {
+      "case_id": 316,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     },
+     {
+      "case_id": 317,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_1",
+   "policy": "alert_only",
+   "seconds": 7.7,
+   "run_id": 207,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 321,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1724,
+    "lost_revenue": 32756,
+    "ad_spend_while_out": 2476,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 321,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_2",
+   "policy": "alert_only",
+   "seconds": 7.5,
+   "run_id": 210,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 325,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 326,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T05:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1046,
+    "lost_revenue": 34780,
+    "ad_spend_while_out": 2722,
+    "median_hours_to_recover": 86.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 326,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 2,
+    "actions_by_kind": {
+     "urgent_shipment": 2,
+     "email_platform": 2
+    }
+   }
+  },
+  {
+   "scenario": "gen_stack_reorder_spike",
+   "policy": "alert_only",
+   "seconds": 4.7,
+   "run_id": 213,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 330,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-05T17:00:00+05:30",
+     "stores": 18,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 285,
+    "lost_revenue": 10830,
+    "ad_spend_while_out": 311,
+    "median_hours_to_recover": 58.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_stack_short_rejected",
+   "policy": "alert_only",
+   "seconds": 8.0,
+   "run_id": 216,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    },
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 334,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T08:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment",
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "short_shipment": null,
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1391,
+    "lost_revenue": 46251,
+    "ad_spend_while_out": 3459,
+    "median_hours_to_recover": 107.0,
+    "wrong_actions": 1,
+    "wrong_action_list": [
+     {
+      "case_id": 334,
+      "kind": "email_platform",
+      "title": "Generic restock email",
+      "truth": [
+       "short_shipment",
+       "warehouse_rejection"
+      ]
+     }
+    ],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "gen_stack_stalled_spike",
+   "policy": "alert_only",
+   "seconds": 4.5,
+   "run_id": 219,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 337,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T17:00:00+05:30",
+     "stores": 17,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 361,
+    "lost_revenue": 6859,
+    "ad_spend_while_out": 357,
+    "median_hours_to_recover": 42.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {
+     "urgent_shipment": 1,
+     "email_platform": 1
+    }
+   }
+  },
+  {
+   "scenario": "baseline",
+   "policy": "do_nothing",
+   "seconds": 6.3,
+   "run_id": 100,
+   "injections": [],
+   "cases": [],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 0,
+    "lost_revenue": 0,
+    "ad_spend_while_out": 0,
+    "median_hours_to_recover": null,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "cricket_final",
+   "policy": "do_nothing",
+   "seconds": 4.6,
+   "run_id": 103,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 168,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-04T19:00:00+05:30",
+     "stores": 1,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    },
+    {
+     "case_id": 169,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T09:00:00+05:30",
+     "stores": 16,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    },
+    {
+     "case_id": 170,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-06T17:00:00+05:30",
+     "stores": 11,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    },
+    {
+     "case_id": 171,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T20:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    },
+    {
+     "case_id": 172,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-06T21:00:00+05:30",
+     "stores": 9,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 400,
+    "lost_revenue": 8902,
+    "ad_spend_while_out": 259,
+    "median_hours_to_recover": 7.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "delisted",
+   "policy": "do_nothing",
+   "seconds": 4.4,
+   "run_id": 106,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 175,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 123,
+    "lost_revenue": 10516,
+    "ad_spend_while_out": 963,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "demand_spike",
+   "policy": "do_nothing",
+   "seconds": 4.1,
+   "run_id": 109,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 180,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    },
+    {
+     "case_id": 181,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 559,
+    "lost_revenue": 16055,
+    "ad_spend_while_out": 349,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "dispatch_stalled",
+   "policy": "do_nothing",
+   "seconds": 5.8,
+   "run_id": 112,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 184,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-05T08:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 44,
+    "lost_revenue": 1463,
+    "ad_spend_while_out": 148,
+    "median_hours_to_recover": 35.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "low_reorder",
+   "policy": "do_nothing",
+   "seconds": 6.3,
+   "run_id": 115,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 187,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-04T17:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 170,
+    "lost_revenue": 3230,
+    "ad_spend_while_out": 289,
+    "median_hours_to_recover": 82.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "not_serviceable",
+   "policy": "do_nothing",
+   "seconds": 4.4,
+   "run_id": 118,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 190,
+     "sku": "TF-ENERGY",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 27,
+    "lost_revenue": 2822,
+    "ad_spend_while_out": 259,
+    "median_hours_to_recover": 38.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "phantom",
+   "policy": "do_nothing",
+   "seconds": 4.9,
+   "run_id": 121,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 193,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-04T09:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 88,
+    "lost_revenue": 3344,
+    "ad_spend_while_out": 37,
+    "median_hours_to_recover": 42.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "po_missed_slot",
+   "policy": "do_nothing",
+   "seconds": 8.2,
+   "run_id": 124,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 199,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 200,
+     "sku": "TF-ATTA",
+     "opened_at": "2026-11-06T23:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 665,
+    "lost_revenue": 164255,
+    "ad_spend_while_out": 11318,
+    "median_hours_to_recover": 121.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "po_unfilled",
+   "policy": "do_nothing",
+   "seconds": 6.4,
+   "run_id": 127,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 203,
+     "sku": "TF-BHUJIA",
+     "opened_at": "2026-11-06T21:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 731,
+    "lost_revenue": 38195,
+    "ad_spend_while_out": 3044,
+    "median_hours_to_recover": 94.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "rejection",
+   "policy": "do_nothing",
+   "seconds": 6.3,
+   "run_id": 130,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 206,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-06T20:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1291,
+    "lost_revenue": 61322,
+    "ad_spend_while_out": 4815,
+    "median_hours_to_recover": 95.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "short_shipment",
+   "policy": "do_nothing",
+   "seconds": 6.6,
+   "run_id": 133,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 212,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-03T17:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 213,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-07T02:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1989,
+    "lost_revenue": 75582,
+    "ad_spend_while_out": 5820,
+    "median_hours_to_recover": 113.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_damaged_0",
+   "policy": "do_nothing",
+   "seconds": 6.6,
+   "run_id": 136,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 218,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-08T02:00:00+05:30",
+     "stores": 19,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    },
+    {
+     "case_id": 219,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-08T22:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 327,
+    "lost_revenue": 12426,
+    "ad_spend_while_out": 1091,
+    "median_hours_to_recover": 65.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_0",
+   "policy": "do_nothing",
+   "seconds": 6.9,
+   "run_id": 139,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 222,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1630,
+    "lost_revenue": 61940,
+    "ad_spend_while_out": 4684,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_short_shipment_1",
+   "policy": "do_nothing",
+   "seconds": 6.7,
+   "run_id": 142,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 228,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-04T16:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 229,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-06T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1106,
+    "lost_revenue": 31521,
+    "ad_spend_while_out": 2508,
+    "median_hours_to_recover": 120.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_short_shipment_2",
+   "policy": "do_nothing",
+   "seconds": 6.5,
+   "run_id": 145,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 235,
+     "sku": "TF-POHA",
+     "opened_at": "2026-11-03T15:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 236,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T02:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment"
+     ],
+     "truth_variants": {
+      "short_shipment": null
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1286,
+    "lost_revenue": 42760,
+    "ad_spend_while_out": 3454,
+    "median_hours_to_recover": 113.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_unfilled_1",
+   "policy": "do_nothing",
+   "seconds": 6.4,
+   "run_id": 148,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 239,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1165,
+    "lost_revenue": 38736,
+    "ad_spend_while_out": 2991,
+    "median_hours_to_recover": 99.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_unfilled_2",
+   "policy": "do_nothing",
+   "seconds": 7.1,
+   "run_id": 151,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "unfilled",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 242,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "unfilled"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1311,
+    "lost_revenue": 62272,
+    "ad_spend_while_out": 4753,
+    "median_hours_to_recover": 99.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_missed_slot_1",
+   "policy": "do_nothing",
+   "seconds": 7.7,
+   "run_id": 154,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 248,
+     "sku": "TF-ICEDTEA",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 249,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-06T16:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1336,
+    "lost_revenue": 114228,
+    "ad_spend_while_out": 8908,
+    "median_hours_to_recover": 128.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_missed_slot_2",
+   "policy": "do_nothing",
+   "seconds": 6.4,
+   "run_id": 157,
+   "injections": [
+    {
+     "cause": "po_problem",
+     "variant": "missed_slot",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 253,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T13:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "po_problem"
+     ],
+     "truth_variants": {
+      "po_problem": "missed_slot"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 2823,
+    "lost_revenue": 53637,
+    "ad_spend_while_out": 4276,
+    "median_hours_to_recover": 131.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_low_reorder_1",
+   "policy": "do_nothing",
+   "seconds": 5.2,
+   "run_id": 160,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 256,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T12:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 75,
+    "lost_revenue": 1425,
+    "ad_spend_while_out": 133,
+    "median_hours_to_recover": 63.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_low_reorder_2",
+   "policy": "do_nothing",
+   "seconds": 4.8,
+   "run_id": 163,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 261,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 262,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-05T15:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 15,
+    "lost_revenue": 1282,
+    "ad_spend_while_out": 111,
+    "median_hours_to_recover": 60.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_dispatch_stalled_1",
+   "policy": "do_nothing",
+   "seconds": 5.5,
+   "run_id": 166,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 267,
+     "sku": "TF-LASSI",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 268,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-05T08:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 45,
+    "lost_revenue": 1282,
+    "ad_spend_while_out": 90,
+    "median_hours_to_recover": 35.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_dispatch_stalled_2",
+   "policy": "do_nothing",
+   "seconds": 4.9,
+   "run_id": 169,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 273,
+     "sku": "TF-LASSI",
+     "opened_at": "2026-11-03T17:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 274,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-05T10:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 37,
+    "lost_revenue": 1758,
+    "ad_spend_while_out": 137,
+    "median_hours_to_recover": 33.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_demand_spike_1",
+   "policy": "do_nothing",
+   "seconds": 4.1,
+   "run_id": 172,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 279,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-03T04:00:00+05:30",
+     "stores": 2,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 280,
+     "sku": "TF-NACHO",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 6,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 27,
+    "lost_revenue": 770,
+    "ad_spend_while_out": 28,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_demand_spike_2",
+   "policy": "do_nothing",
+   "seconds": 4.9,
+   "run_id": 175,
+   "injections": [
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 283,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-05T19:00:00+05:30",
+     "stores": 12,
+     "truth": [
+      "demand_spike"
+     ],
+     "truth_variants": {
+      "demand_spike": null
+     },
+     "truth_responsible": "none",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 58,
+    "lost_revenue": 1928,
+    "ad_spend_while_out": 50,
+    "median_hours_to_recover": 8.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_delisted_1",
+   "policy": "do_nothing",
+   "seconds": 5.3,
+   "run_id": 178,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 288,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-03T06:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 289,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 211,
+    "lost_revenue": 8018,
+    "ad_spend_while_out": 693,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_delisted_2",
+   "policy": "do_nothing",
+   "seconds": 5.2,
+   "run_id": 181,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "delisted",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 292,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "delisted"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 104,
+    "lost_revenue": 3458,
+    "ad_spend_while_out": 274,
+    "median_hours_to_recover": 38.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_not_serviceable_1",
+   "policy": "do_nothing",
+   "seconds": 4.6,
+   "run_id": 184,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 295,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 5,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 174,
+    "lost_revenue": 14877,
+    "ad_spend_while_out": 1203,
+    "median_hours_to_recover": 50.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_not_serviceable_2",
+   "policy": "do_nothing",
+   "seconds": 4.8,
+   "run_id": 187,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "not_serviceable",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 298,
+     "sku": "TF-COOKIES",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 3,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "not_serviceable"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 90,
+    "lost_revenue": 3420,
+    "ad_spend_while_out": 263,
+    "median_hours_to_recover": 38.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_phantom_1",
+   "policy": "do_nothing",
+   "seconds": 5.3,
+   "run_id": 190,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 301,
+     "sku": "TF-PANEER",
+     "opened_at": "2026-11-04T11:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 110,
+    "lost_revenue": 9405,
+    "ad_spend_while_out": 35,
+    "median_hours_to_recover": 40.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_phantom_2",
+   "policy": "do_nothing",
+   "seconds": 5.5,
+   "run_id": 193,
+   "injections": [
+    {
+     "cause": "listing_problem",
+     "variant": "phantom",
+     "responsible": "platform"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 304,
+     "sku": "TF-CURD",
+     "opened_at": "2026-11-04T13:00:00+05:30",
+     "stores": 4,
+     "truth": [
+      "listing_problem"
+     ],
+     "truth_variants": {
+      "listing_problem": "phantom"
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 192,
+    "lost_revenue": 9120,
+    "ad_spend_while_out": 62,
+    "median_hours_to_recover": 54.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_short_shelf_life_1",
+   "policy": "do_nothing",
+   "seconds": 8.2,
+   "run_id": 196,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 308,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1803,
+    "lost_revenue": 34257,
+    "ad_spend_while_out": 2548,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_short_shelf_life_2",
+   "policy": "do_nothing",
+   "seconds": 7.2,
+   "run_id": 199,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "short_shelf_life",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 311,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "short_shelf_life"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 2090,
+    "lost_revenue": 39710,
+    "ad_spend_while_out": 3033,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_damaged_1",
+   "policy": "do_nothing",
+   "seconds": 7.3,
+   "run_id": 202,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 314,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-08T07:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 274,
+    "lost_revenue": 5206,
+    "ad_spend_while_out": 442,
+    "median_hours_to_recover": 60.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_damaged_2",
+   "policy": "do_nothing",
+   "seconds": 7.1,
+   "run_id": 205,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 318,
+     "sku": "TF-CHIPS-MASALA",
+     "opened_at": "2026-11-07T19:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 531,
+    "lost_revenue": 10089,
+    "ad_spend_while_out": 807,
+    "median_hours_to_recover": 72.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_1",
+   "policy": "do_nothing",
+   "seconds": 6.8,
+   "run_id": 208,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 322,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-06T15:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1724,
+    "lost_revenue": 32756,
+    "ad_spend_while_out": 2476,
+    "median_hours_to_recover": 100.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_qc_failed_2",
+   "policy": "do_nothing",
+   "seconds": 7.7,
+   "run_id": 211,
+   "injections": [
+    {
+     "cause": "warehouse_rejection",
+     "variant": "qc_failed",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 327,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-03T05:00:00+05:30",
+     "stores": 1,
+     "truth": [],
+     "truth_variants": {},
+     "truth_responsible": null,
+     "investigations": 0
+    },
+    {
+     "case_id": 328,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T05:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "warehouse_rejection": "qc_failed"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1046,
+    "lost_revenue": 34780,
+    "ad_spend_while_out": 2722,
+    "median_hours_to_recover": 86.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_stack_reorder_spike",
+   "policy": "do_nothing",
+   "seconds": 4.7,
+   "run_id": 214,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "low_reorder",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 331,
+     "sku": "TF-COLA",
+     "opened_at": "2026-11-05T17:00:00+05:30",
+     "stores": 18,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "low_reorder",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 285,
+    "lost_revenue": 10830,
+    "ad_spend_while_out": 311,
+    "median_hours_to_recover": 58.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_stack_short_rejected",
+   "policy": "do_nothing",
+   "seconds": 6.7,
+   "run_id": 217,
+   "injections": [
+    {
+     "cause": "short_shipment",
+     "variant": null,
+     "responsible": "brand"
+    },
+    {
+     "cause": "warehouse_rejection",
+     "variant": "damaged",
+     "responsible": "brand"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 335,
+     "sku": "TF-LEMON",
+     "opened_at": "2026-11-07T08:00:00+05:30",
+     "stores": 20,
+     "truth": [
+      "short_shipment",
+      "warehouse_rejection"
+     ],
+     "truth_variants": {
+      "short_shipment": null,
+      "warehouse_rejection": "damaged"
+     },
+     "truth_responsible": "brand",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 1391,
+    "lost_revenue": 46251,
+    "ad_spend_while_out": 3459,
+    "median_hours_to_recover": 107.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  },
+  {
+   "scenario": "gen_stack_stalled_spike",
+   "policy": "do_nothing",
+   "seconds": 6.1,
+   "run_id": 220,
+   "injections": [
+    {
+     "cause": "platform_not_moving",
+     "variant": "dispatch_stalled",
+     "responsible": "platform"
+    },
+    {
+     "cause": "demand_spike",
+     "variant": null,
+     "responsible": "none"
+    }
+   ],
+   "cases": [
+    {
+     "case_id": 338,
+     "sku": "TF-CHIPS-SALT",
+     "opened_at": "2026-11-05T17:00:00+05:30",
+     "stores": 17,
+     "truth": [
+      "demand_spike",
+      "platform_not_moving"
+     ],
+     "truth_variants": {
+      "platform_not_moving": "dispatch_stalled",
+      "demand_spike": null
+     },
+     "truth_responsible": "platform",
+     "investigations": 0
+    }
+   ],
+   "missed_injections": [],
+   "outcomes": {
+    "lost_units": 361,
+    "lost_revenue": 6859,
+    "ad_spend_while_out": 357,
+    "median_hours_to_recover": 42.0,
+    "wrong_actions": 0,
+    "wrong_action_list": [],
+    "actions_on_noise_cases": 0,
+    "actions_by_kind": {}
+   }
+  }
+ ]
+}

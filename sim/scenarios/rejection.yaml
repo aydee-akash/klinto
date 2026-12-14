@@ -1,0 +1,11 @@
+name: rejection
+description: Curd shipments are rejected at the platform warehouse for short remaining shelf life.
+seed: 20
+days: 10
+injections:
+  - cause: warehouse_rejection
+    variant: short_shelf_life
+    skus: [TF-CURD]
+    day: 2
+    hour: 0
+    duration_hours: 144

@@ -1,0 +1,21 @@
+name: cricket_final
+description: >
+  Demo. The platform runs low reorder levels for snacks in eight stores; then the cricket
+  final sends snack and cola demand up four times in the evening. Stores turn red.
+seed: 2026
+days: 7
+injections:
+  - cause: platform_not_moving
+    variant: low_reorder
+    skus: [TF-CHIPS-MASALA, TF-NACHO]
+    stores: [BLR-KOR, BLR-IND, BLR-HL, BLR-BEL, BLR-WHI, BLR-BL, BLR-SR, BLR-MAR]
+    day: 3
+    hour: 0
+    duration_hours: 120
+    params: {factor: 0.5}
+  - cause: demand_spike
+    skus: [TF-CHIPS-MASALA, TF-CHIPS-SALT, TF-NACHO, TF-COLA]
+    day: 5
+    hour: 19
+    duration_hours: 5
+    params: {multiplier: 4, event_name: "Cricket final: India vs Australia", event_kind: cricket}

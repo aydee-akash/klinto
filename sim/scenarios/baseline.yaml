@@ -1,0 +1,4 @@
+name: baseline
+description: Normal operations, nothing injected. Stockouts should be rare or absent.
+seed: 7
+days: 10

@@ -1,0 +1,12 @@
+# Railway service: the FastAPI app (API, WebSocket, live run). Set this file as the service's
+# config path. Keep one replica: the live run lives in the API process.
+[build]
+builder = "RAILPACK"
+
+[deploy]
+preDeployCommand = "uv run python -m db.migrate"
+startCommand = "uv run uvicorn api.app:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/api/scenarios"
+healthcheckTimeout = 60
+numReplicas = 1
+restartPolicyType = "ON_FAILURE"

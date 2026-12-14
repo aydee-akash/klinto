@@ -1,0 +1,11 @@
+name: po_missed_slot
+description: Trucks with atta keep arriving after the warehouse delivery slot closes.
+seed: 13
+days: 10
+injections:
+  - cause: po_problem
+    variant: missed_slot
+    skus: [TF-ATTA]
+    day: 2
+    hour: 0
+    duration_hours: 144

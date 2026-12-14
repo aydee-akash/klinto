@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Eval run output (scores worth keeping go in evals/baseline.json)
+evals/runs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local only
+backups/
+.claude/settings.local.json

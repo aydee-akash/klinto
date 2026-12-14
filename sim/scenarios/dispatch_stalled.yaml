@@ -1,0 +1,12 @@
+name: dispatch_stalled
+description: The mother hub stops sending lemon soda to five stores although it has stock.
+seed: 15
+days: 8
+injections:
+  - cause: platform_not_moving
+    variant: dispatch_stalled
+    skus: [TF-LEMON]
+    stores: [BLR-JAY, BLR-JN, BLR-BAN, BLR-BAS, BLR-MAL]
+    day: 3
+    hour: 0
+    duration_hours: 60

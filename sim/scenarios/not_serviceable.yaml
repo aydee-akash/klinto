@@ -1,0 +1,12 @@
+name: not_serviceable
+description: Energy drink is marked not serviceable in three northern stores.
+seed: 18
+days: 7
+injections:
+  - cause: listing_problem
+    variant: not_serviceable
+    skus: [TF-ENERGY]
+    stores: [BLR-HEB, BLR-YEL, BLR-KN]
+    day: 3
+    hour: 12
+    duration_hours: 36

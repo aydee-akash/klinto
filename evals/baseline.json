@@ -1,0 +1,19 @@
+{
+ "ci-rules": {
+  "higher": {
+   "summary.cause_accuracy": 1.0,
+   "summary.all_causes_accuracy": 0.964,
+   "summary.variant_accuracy": 1.0,
+   "summary.responsible_accuracy": 1.0,
+   "comparison.klinto_recovered_vs_alert_only.revenue": 454785,
+   "summary.responsible_platform_accuracy": 1.0
+  },
+  "lower": {
+   "summary.wrong_blame": 0,
+   "outcomes.klinto.wrong_actions": 0,
+   "outcomes.klinto.lost_revenue": 110912,
+   "outcomes.klinto.ad_spend_while_out": 933,
+   "outcomes.klinto.wrong_platform_actions": 0
+  }
+ }
+}

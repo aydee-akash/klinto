@@ -1,0 +1,12 @@
+name: phantom
+description: Cookies show in stock in three stores but the shelves are empty, so orders get cancelled.
+seed: 19
+days: 7
+injections:
+  - cause: listing_problem
+    variant: phantom
+    skus: [TF-COOKIES]
+    stores: [BLR-IND, BLR-WHI, BLR-EC]
+    day: 3
+    hour: 8
+    duration_hours: 36

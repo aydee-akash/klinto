@@ -1,0 +1,12 @@
+name: delisted
+description: Paneer is delisted by mistake in four stores although they hold stock.
+seed: 17
+days: 7
+injections:
+  - cause: listing_problem
+    variant: delisted
+    skus: [TF-PANEER]
+    stores: [BLR-KOR, BLR-HL, BLR-SR, BLR-MAR]
+    day: 3
+    hour: 10
+    duration_hours: 48
