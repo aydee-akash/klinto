@@ -30,3 +30,4 @@ evals/runs/
 # Local only
 backups/
 .claude/settings.local.json
+.neon
