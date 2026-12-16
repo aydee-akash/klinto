@@ -1,6 +1,6 @@
 # Deploying Klinto
 
-Klinto has not been deployed yet. This guide and the config files in `deploy/railway/` were written for these steps but have not been tried against real Railway, Neon or Vercel accounts.
+Klinto is deployed on Neon (London), Northflank (API, Europe - West, nf-compute-20: 0.2 vCPU, 512 MB; the API peaks around 325 MB in a live run) and Vercel (web): https://klinto-eta.vercel.app. The Railway steps and `deploy/railway/` config are kept as an alternative but have not been tried.
 
 | Part | Where | Config |
 |---|---|---|

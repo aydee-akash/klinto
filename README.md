@@ -15,7 +15,7 @@ Low-risk actions run on their own. Anything that costs money or speaks for the b
 
 Klinto runs on a simulator of a quick commerce city in which stockout causes are injected on purpose, so every decision is scored against the known right answer.
 
-<!-- Live demo: add the deployed link here, e.g. **[Live demo](https://<site>.vercel.app)** -->
+**[Live demo](https://klinto-eta.vercel.app)**: press "Run the live demo" and watch the agents work a cricket-final stockout. The backend runs on a small free server, so the first run can take a few seconds to start.
 
 ## Contents
 
