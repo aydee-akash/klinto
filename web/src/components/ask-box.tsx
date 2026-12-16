@@ -5,7 +5,7 @@
 // streams in as it is written (/ask/stream, JSON lines). The thread stays for the browser tab
 // (sessionStorage), per run and case.
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, SquarePen } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { PixelIcon } from "@/components/pixel-icon";
@@ -19,12 +19,21 @@ type Line =
   | { type: "done"; answer: string; tools: ToolUse[]; model: string }
   | { type: "error"; status: number; detail: string };
 
+/** Longest wait for a whole answer before Ask gives up and says so. */
+const ASK_TIMEOUT_MS = 60_000;
+
 /** POSTs the question and calls onLine for each JSON line of the streamed answer. */
-async function streamAsk(path: string, body: unknown, onLine: (l: Line) => void): Promise<void> {
+async function streamAsk(
+  path: string,
+  body: unknown,
+  onLine: (l: Line) => void,
+  signal: AbortSignal,
+): Promise<void> {
   const res = await fetch(path, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
+    signal,
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -79,15 +88,21 @@ function seenLabel(tools: ToolUse[]): string[] {
 
 export function AskBox({ runId, caseId, className }: { runId: number; caseId?: number; className?: string }) {
   const key = `klinto-ask-${runId}-${caseId ?? "run"}`;
-  const [turns, setTurns] = useState<Turn[]>(() => {
-    if (typeof window === "undefined") return [];
+  // A question saved without its answer (the drawer closed or the page reloaded while it was
+  // being answered) goes back into the box instead of sitting there unanswered.
+  const [saved] = useState<{ turns: Turn[]; pending: string }>(() => {
+    if (typeof window === "undefined") return { turns: [], pending: "" };
     try {
-      return JSON.parse(sessionStorage.getItem(key) ?? "[]") as Turn[];
+      const t = JSON.parse(sessionStorage.getItem(key) ?? "[]") as Turn[];
+      const last = t.at(-1);
+      return last?.role === "user" ? { turns: t.slice(0, -1), pending: last.text } : { turns: t, pending: "" };
     } catch {
-      return [];
+      return { turns: [], pending: "" };
     }
   });
-  const [text, setText] = useState("");
+  const [turns, setTurns] = useState<Turn[]>(saved.turns);
+  const [text, setText] = useState(saved.pending);
+  const request = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // The answer as it streams in, and the lookups so far; replaced by the final turn when done.
@@ -104,6 +119,20 @@ export function AskBox({ runId, caseId, className }: { runId: number; caseId?: n
     });
   }, [turns, busy, draft?.text, key, reduced]);
 
+  // Leaving the drawer cancels an answer still on its way.
+  useEffect(() => () => request.current?.abort(), []);
+
+  function newChat() {
+    request.current?.abort();
+    request.current = null;
+    setTurns([]);
+    setDraft(null);
+    setBusy(false);
+    setError(null);
+    setText("");
+    sessionStorage.removeItem(key);
+  }
+
   async function send(question: string) {
     const q = question.trim();
     if (!q || busy) return;
@@ -113,6 +142,13 @@ export function AskBox({ runId, caseId, className }: { runId: number; caseId?: n
     const history = turns.map(({ role, text }) => ({ role, text }));
     setTurns((t) => [...t, { role: "user", text: q }]);
     setDraft({ text: "", tools: [] });
+    const ctrl = new AbortController();
+    request.current = ctrl;
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      ctrl.abort();
+    }, ASK_TIMEOUT_MS);
     try {
       let finished = false;
       await streamAsk(`/api/runs/${runId}/ask/stream`, { question: q, case_id: caseId ?? null, history }, (l) => {
@@ -127,15 +163,26 @@ export function AskBox({ runId, caseId, className }: { runId: number; caseId?: n
           finished = true;
           setTurns((t) => [...t, { role: "assistant", text: l.answer, tools: seenLabel(l.tools) }]);
         } else throw new Error(l.detail);
-      });
+      }, ctrl.signal);
       if (!finished) throw new Error("Ask stopped before it finished. Try again.");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Ask could not answer. Try again.");
+      if (request.current !== ctrl) return; // New chat, or the drawer closed: nothing to show
+      setError(
+        timedOut
+          ? "No answer after a minute. The server may be busy with the live run; try again."
+          : e instanceof Error
+            ? e.message
+            : "Ask could not answer. Try again.",
+      );
       setTurns((t) => (t.at(-1)?.role === "user" ? t.slice(0, -1) : t)); // give the question back
       setText(q);
     } finally {
-      setDraft(null);
-      setBusy(false);
+      clearTimeout(timer);
+      if (request.current === ctrl) {
+        request.current = null;
+        setDraft(null);
+        setBusy(false);
+      }
     }
   }
 
@@ -147,6 +194,18 @@ export function AskBox({ runId, caseId, className }: { runId: number; caseId?: n
 
   return (
     <div className={cn("flex flex-col", className)}>
+      {(turns.length > 0 || busy || error) && (
+        <div className="mb-3 flex shrink-0 justify-end">
+          <button
+            type="button"
+            onClick={newChat}
+            className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-hairline bg-white px-2.5 text-[13px] text-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-ink"
+          >
+            <SquarePen aria-hidden className="size-3.5" strokeWidth={2} />
+            New chat
+          </button>
+        </div>
+      )}
       <div className="min-h-0 flex-1 overflow-y-auto" tabIndex={turns.length ? 0 : undefined} aria-label="Questions and answers">
         {turns.length === 0 && (
           <div className="pb-3">
