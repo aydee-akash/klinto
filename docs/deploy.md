@@ -5,7 +5,7 @@ Klinto has not been deployed yet. This guide and the config files in `deploy/rai
 | Part | Where | Config |
 |---|---|---|
 | Database | Neon (Postgres) | none |
-| API (FastAPI, WebSocket, live run) | Railway | `deploy/railway/api.toml` |
+| API (FastAPI, WebSocket, live run) | Railway, or Northflank (section 2b) | `deploy/railway/api.toml`, or `Procfile` |
 | Temporal worker (optional) | Railway | `deploy/railway/worker.toml` |
 | Temporal server (optional) | Railway, image `temporalio/temporal` | below |
 | Web (Next.js) | Vercel | none |
@@ -32,6 +32,18 @@ Cost: Neon, Vercel and the Temporal CLI are free. Railway is about $5 a month fo
    - Any optional service from `.env.example`.
 3. Keep one replica. The live run lives inside the API process. (Ask's rate limit is kept in memory, so it is per replica too.)
 4. After the first deploy has run the migrations, open Neon's SQL editor and run `deploy/sql/ask_reader.sql` with a new password in place of `CHANGE_ME`. It creates `klinto_ask_reader`: it can read the app's tables, cannot write, and cannot see the `truth` schema. Put that login in `ASK_DATABASE_URL` and redeploy.
+
+## 2b. Northflank: the API (instead of Railway)
+
+Northflank builds the app on its own servers with a buildpack, so no Dockerfile or local Docker is needed. The buildpack reads `pyproject.toml`, `uv.lock` and `.python-version` (3.12), and starts the app with the `Procfile` at the repo root: it applies the migrations, then starts uvicorn.
+
+1. In Northflank, create a project in an Asia region (near Neon's Singapore), then **Create service → Combined service** from the GitHub repo, branch `main`.
+2. Build: choose **Buildpack**, build context `/`.
+3. Networking: port `8080`, HTTP, public.
+4. Environment: `PORT=8080` plus the same variables as Railway above (`DATABASE_URL`, `GEMINI_API_KEY`, `WEB_ORIGIN`, later `ASK_DATABASE_URL`).
+5. Resources: one instance. The live run lives inside the API process.
+6. Health check (optional): HTTP `GET /api/scenarios` on port 8080.
+7. Check `https://<service>.code.run/api/scenarios`, then use that domain for Vercel's `API_URL` and `NEXT_PUBLIC_WS_URL` (`wss://…/api/ws/live`).
 
 ## 3. Railway: Temporal (optional)
 
