@@ -264,7 +264,7 @@ uv run python -m evals run --set full                # 55 scenarios, about 20 mi
 uv run python -m evals check evals/results/latest-ci-rules.json
 ```
 
-Deployment to Neon, Railway and Vercel is covered in [docs/deploy.md](docs/deploy.md), and the full design in [docs/architecture.md](docs/architecture.md).
+Deployment (Neon, Northflank and Vercel) is covered in [docs/deploy.md](docs/deploy.md), and the full design in [docs/architecture.md](docs/architecture.md).
 
 ## Project structure
 
